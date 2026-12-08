@@ -1,6 +1,6 @@
 cask "selora" do
-  version "0.3.0-beta1"
-  sha256 "4593e9e1d5700b047e20d7ba8ee7105ac9984e659db8d67c22667af11399daf2"
+  version "0.3.0-beta2"
+  sha256 "bd8d77fbccdba355988609e7ca650949cc6282f3943b624e7370492cefff7159"
 
   # 기기 토큰이 등록된 맥만 받는다(업데이트 사이트 /releases/*). 토큰은 설치할 때만 환경 변수로 넘긴다:
   #   HOMEBREW_SELORA_TOKEN="$(security find-generic-password -s selora-update -w)" brew install --cask selora
