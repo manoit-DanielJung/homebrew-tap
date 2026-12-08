@@ -24,12 +24,12 @@ brew uninstall --cask --zap appremover    # 앱 설정 파일까지 지우기
 
 기기 안에서 Gemma 4로 인프라 코드와 내 소스 폴더에 답하는 맥 앱 — <https://selora-update.intentcode.co.kr>
 
-**기기 토큰이 등록된 맥에서만** 받을 수 있어요(업데이트 사이트의 「기기 연결하기」). 토큰은 키체인에서 읽어 설치할 때만 넘겨요:
+**기기 토큰이 등록된 맥에서만** 받을 수 있어요(업데이트 사이트의 「기기 연결하기」). brew가 키체인의 토큰을 읽어 다운로드할 때만 써요:
 
 ```sh
 brew trust --cask manoit-DanielJung/tap/selora   # 처음 한 번: Homebrew 7은 믿지 않은 탭을 읽지 않아요
-HOMEBREW_SELORA_TOKEN="$(security find-generic-password -s selora-update -w)" brew install --cask manoit-DanielJung/tap/selora
-HOMEBREW_SELORA_TOKEN="$(security find-generic-password -s selora-update -w)" brew upgrade --cask selora
+brew install --cask manoit-DanielJung/tap/selora   # 키체인의 기기 토큰(selora-update)을 찾아 써요
+brew upgrade --cask selora
 brew uninstall --cask selora
 ```
 
