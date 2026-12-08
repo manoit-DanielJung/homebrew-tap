@@ -20,6 +20,22 @@ brew uninstall --cask --zap appremover    # 앱 설정 파일까지 지우기
 
 설치한 뒤에는 **시스템 설정 › 개인정보 보호 및 보안**에서 AppRemover의 「전체 디스크 접근 권한」과 「앱 관리」를 켜 주세요.
 
+## SELORA (셀로라)
+
+기기 안에서 Gemma 4로 인프라 코드와 내 소스 폴더에 답하는 맥 앱 — <https://selora-update.intentcode.co.kr>
+
+**기기 토큰이 등록된 맥에서만** 받을 수 있어요(업데이트 사이트의 「기기 연결하기」). 토큰은 키체인에서 읽어 설치할 때만 넘겨요:
+
+```sh
+HOMEBREW_SELORA_TOKEN="$(security find-generic-password -s selora-update -w)" brew install --cask manoit-DanielJung/tap/selora
+HOMEBREW_SELORA_TOKEN="$(security find-generic-password -s selora-update -w)" brew upgrade --cask selora
+brew uninstall --cask selora
+```
+
+답할 모델(Gemma 4)은 앱에 들어 있지 않아요. 사이트의 「새로 설치하기 · 모델 받기」로 받으면 앱이 바로 찾아요. 애플 실리콘 맥, macOS 15 이상.
+
+새 버전: ODAI-PC `Mac/scripts/release.sh` → selora `chat/publish_mac.sh`(릴리스 `mac-X.Y.Z`) → 이 저장소에서 `scripts/bump-selora.sh <SELORA-X.Y.Z.dmg>` → PR.
+
 ## 새 버전 반영 (관리자용)
 
 1. 앱 저장소의 `app-remover/release.sh`로 서명·공증된 `AppRemover-X.Y.Z.dmg`를 만들고, 사이트 버킷의 `download/`에 올립니다(appremover-site README의 「DMG 올리기」).
