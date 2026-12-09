@@ -1,6 +1,6 @@
 cask "selora" do
-  version "0.3.0-beta2"
-  sha256 "bd8d77fbccdba355988609e7ca650949cc6282f3943b624e7370492cefff7159"
+  version "0.3.0-beta3"
+  sha256 "78f5a96d6ad4821bb424cd373f9dbd1e2d6eb9fd2b784780b5abf6eaba821d62"
 
   # 기기 토큰이 등록된 맥만 받는다(업데이트 사이트 /releases/*). 토큰은 HOMEBREW_SELORA_TOKEN 이 있으면 그것을,
   # 없으면 설치 스크립트가 키체인에 넣어 둔 항목(selora-update)을 읽는다. 값은 다운로드 헤더에만 쓰고 남기지 않는다.
