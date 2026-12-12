@@ -1,19 +1,20 @@
 cask "selora" do
-  version "0.3.0-beta3"
-  sha256 "78f5a96d6ad4821bb424cd373f9dbd1e2d6eb9fd2b784780b5abf6eaba821d62"
+  version "0.3.0"
+  sha256 "ebac43942b8d8e7b02680a87672734f3c3ee45f180a5420d158fb0b78377c9a1"
 
-  # 기기 토큰이 등록된 맥만 받는다(업데이트 사이트 /releases/*). 토큰은 HOMEBREW_SELORA_TOKEN 이 있으면 그것을,
-  # 없으면 설치 스크립트가 키체인에 넣어 둔 항목(selora-update)을 읽는다. 값은 다운로드 헤더에만 쓰고 남기지 않는다.
-  token = ENV.fetch("HOMEBREW_SELORA_TOKEN") do
-    ::Utils.popen_read("/usr/bin/security", "find-generic-password", "-s", "selora-update", "-w",
-                       err: :close).chomp
-  end
-  url "https://selora-update.intentcode.co.kr/releases/mac-#{version}/SELORA-#{version}.dmg",
-      header: "Authorization: Bearer #{token}"
+  # Public download host (no device token), the same notarized DMG as the brand site's 맥용 받기.
+  url "https://selora-dl.intentcode.co.kr/desktop/releases/mac-v#{version}/SELORA-#{version}.dmg"
   name "SELORA"
   name "셀로라"
   desc "On-device Gemma 4 assistant for infrastructure code and your own source folders"
-  homepage "https://selora-update.intentcode.co.kr/"
+  homepage "https://selora.intentcode.co.kr/"
+
+  livecheck do
+    url "https://selora-dl.intentcode.co.kr/desktop/macos-arm64/latest.json"
+    strategy :json do |json|
+      json["version"]
+    end
+  end
 
   depends_on arch: :arm64
   depends_on macos: :sequoia
@@ -28,11 +29,8 @@ cask "selora" do
   ]
 
   caveats <<~EOS
-    SELORA는 기기 토큰이 등록된 맥에서만 받을 수 있어요. brew가 키체인의 토큰(selora-update)을 찾아 써요:
-      brew upgrade --cask selora
-    키체인에 토큰이 없으면 HOMEBREW_SELORA_TOKEN 환경 변수로 넘겨요.
-
-    답할 모델(Gemma 4)은 앱에 들어 있지 않아요. 브랜드 페이지의 '새로 설치하기 · 모델 받기'로 받으면
-    앱이 바로 찾아요: https://selora-update.intentcode.co.kr/#fresh
+    처음 열면 이 맥의 메모리에 맞는 모델(Gemma 4, 5~15GB)과 공개 지식베이스를 받을지 물어봐요.
+    받은 모델은 ~/Library/Application Support/SELORA에 있어요("brew uninstall --zap"이면 함께 지워요).
+    업데이트: brew upgrade --cask selora
   EOS
 end
