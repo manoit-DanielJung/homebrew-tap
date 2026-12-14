@@ -1,6 +1,6 @@
 cask "selora" do
-  version "0.3.0"
-  sha256 "ebac43942b8d8e7b02680a87672734f3c3ee45f180a5420d158fb0b78377c9a1"
+  version "0.3.1"
+  sha256 "de6985340fd260ba2c4badafed6ebc724f85923d7da2ad88d0b0c43f595b0e7a"
 
   # Public download host (no device token), the same notarized DMG as the brand site's 맥용 받기.
   url "https://selora-dl.intentcode.co.kr/desktop/releases/mac-v#{version}/SELORA-#{version}.dmg"
